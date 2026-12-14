@@ -2,7 +2,7 @@
 """Setup file for Common Robot Interface.
 """
 
-from setuptools import setup
+from setuptools import setup, find_namespace_packages
 
 with open("README.md", "r", encoding="utf-8") as f:
     long_description = f.read()
@@ -16,8 +16,8 @@ setup(
     authors="John Lloyd, Nathan Lepora",
     author_emaila="j.lloyd@bristol.ac.uk, n.lepora@bristol.ac.uk",
     url="https://github.com/dexterousrobot/common_robot_interface",
-    packages=["cri", "cri.abb", "cri.ur", "cri.ur.rtde", "cri.dobot", "cri.dobot.mg400",  "cri.dobot.cr", "cri.dobot.magician"],
-	package_data={'cri.ur': ['rtde_config.xml'],
-            "cri.dobot.magician": ['DobotDll.dll',"msvcp120.dll","msvcr120.dll","Qt5Core.dll","Qt5Network.dll","Qt5SerialPort.dll"]},
+    # find every subpackage (several have no __init__.py) instead of a hand-written list
+    packages=find_namespace_packages(include=["cri", "cri.*"], exclude=["*.tests", "*.tests.*", "*__pycache__*"]),
+    package_data={"cri": ["**/*.xml", "**/*.script", "**/*.mod", "**/*.dll", "**/*.so*", "**/*.dylib", "**/*.h"]},
     install_requires=["numpy", "transforms3d"]
 )
